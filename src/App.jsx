@@ -4,18 +4,34 @@ function App() {
   const [todos, setTodos] = useState([]);
   const formHandle = (e) => {
     e.preventDefault();
+
     const val = e.target[0].value;
     setTodos([...todos, val]);
+    e.target[0].value = "";
+
+    
   };
 
-  const inputhandle = (e) => {
+   
+  
+
+  const inputhandle = () => {
     return { formHandle };
   };
+
+ const editTask=()=>{
+
+  return todos.forEach ((elm) =>{
+    
+   
+  })
+}
+
   return (
     <>
-      <h1 className="text-center text-4xl font-bold mt-30">TODO APP</h1>
+      <h1 className="text-center text-4xl font-bold mt-20">TODO APP</h1>
       <form onSubmit={formHandle}>
-        <div className=" w-150 h-120 shadow-2xl  flex justify-center mt-5 ml-auto mr-auto rounded-3xl bg-white">
+        <div className=" w-150 h-120 shadow-2xl flex justify-center mt-5 ml-auto mr-auto rounded-3xl bg-white">
           <div className="mt-10">
             <input
               type="text"
@@ -29,12 +45,36 @@ function App() {
             >
               Add
             </button>
+
             <div className="mt-5 font-bold">
               {todos.map((item, index) => {
                 return (
-                  <p  >
-                    {index + 1} - {item}
-                  </p>
+                  <div className="flex justify-between relative mt-4 ml-6">
+                    <div className="w-40">
+                      {index + 1} - {item}
+                    </div>
+                    <div>
+    
+                      {
+                        <button
+                          type="button"
+                          className="bg-amber-500 text-white py-2 rounded-lg  w-20 " onClick={editTask}
+                        >
+                          Edit
+                        </button>
+                      }
+                    </div>
+                    <div>
+                      {
+                        <button
+                          type="button"
+                          className="bg-red-500  text-amber-50 w-20 py-2 rounded-lg"
+                        >
+                          Delete
+                        </button>
+                      }
+                    </div>
+                  </div>
                 );
               })}
             </div>
