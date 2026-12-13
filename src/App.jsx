@@ -14,15 +14,17 @@ function App() {
     return { formHandle };
   };
 
-  const editTask = (e) => {
-    todos.map((newTask) => {
-      return console.log([newTask]);
-    });
+  const deleteHandle = (index) => {
+    todos.splice(index, 1);
+    setTodos([...todos]);
   };
 
-  const deleteHandle = (index) => {
-    const deleteTodo = todos.splice(index, 1);
-    setTodos([...todos]);
+  const editTask = (index) => {
+    const newTodo = prompt("Edit Todo", todos[index]);
+    
+    setTodos((oldTasks) =>
+      oldTasks.map((todo, i) => (i === index ? newTodo : todo)),
+    );
   };
 
   return (
@@ -56,7 +58,7 @@ function App() {
                         <button
                           type="button"
                           className="bg-amber-500 text-white py-2 rounded-lg  w-20 "
-                          onClick={editTask}
+                          onClick={() => editTask(index)}
                         >
                           Edit
                         </button>
