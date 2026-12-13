@@ -8,24 +8,22 @@ function App() {
     const val = e.target[0].value;
     setTodos([...todos, val]);
     e.target[0].value = "";
-
-    
   };
-
-   
-  
 
   const inputhandle = () => {
     return { formHandle };
   };
 
- const editTask=()=>{
+  const editTask = (e) => {
+    todos.map((newTask) => {
+      return console.log([newTask]);
+    });
+  };
 
-  return todos.forEach ((elm) =>{
-    
-   
-  })
-}
+  const deleteHandle = (index) => {
+    const deleteTodo = todos.splice(index, 1);
+    setTodos([...todos]);
+  };
 
   return (
     <>
@@ -54,11 +52,11 @@ function App() {
                       {index + 1} - {item}
                     </div>
                     <div>
-    
                       {
                         <button
                           type="button"
-                          className="bg-amber-500 text-white py-2 rounded-lg  w-20 " onClick={editTask}
+                          className="bg-amber-500 text-white py-2 rounded-lg  w-20 "
+                          onClick={editTask}
                         >
                           Edit
                         </button>
@@ -69,6 +67,7 @@ function App() {
                         <button
                           type="button"
                           className="bg-red-500  text-amber-50 w-20 py-2 rounded-lg"
+                          onClick={deleteHandle}
                         >
                           Delete
                         </button>
