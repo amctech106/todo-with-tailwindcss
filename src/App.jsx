@@ -29,12 +29,12 @@ function App() {
     <>
       <h1 className="text-center text-4xl font-bold mt-20">TODO APP</h1>
       <form onSubmit={formHandle}>
-        <div className=" w-150 h-120 shadow-2xl flex justify-center mt-5 ml-auto mr-auto rounded-3xl bg-white">
+        <div className=" w-100 h-120 shadow-2xl flex justify-center mt-5 ml-auto mr-auto rounded-3xl bg-white">
           <div className="mt-10">
             <input
               type="text"
               placeholder="Add a new task..."
-              className="px-4 py-2 rounded-lg w-80 border-b-blue-500 border-2"
+              className="px-4 py-2 rounded-lg w-60 border-b-blue-500 border-2"
               onChange={inputhandle}
             />
             <button
