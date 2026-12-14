@@ -15,8 +15,9 @@ function App() {
   };
 
   const deleteHandle = (index) => {
-    todos.splice(index, 1);
-    setTodos([...todos]);
+    const newTodos = [...todos];
+    newTodos.splice(index, 1);
+    setTodos(newTodos);
   };
 
   const editTask = (index) => {
@@ -69,7 +70,7 @@ function App() {
                         <button
                           type="button"
                           className="bg-red-500  text-amber-50 w-20 py-2 rounded-lg"
-                          onClick={deleteHandle}
+                          onClick={() => deleteHandle(index)}
                         >
                           Delete
                         </button>
